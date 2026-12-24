@@ -1,1 +1,101 @@
-*,*::before,*::after{box-sizing:border-box}html,body{height:100%}body{position:relative;min-width:800px;height:inherit;margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#171717;color:#fff}.page__video{position:absolute;inset:0;width:100%;height:100%;/* TODO object-fit/object-position */z-index:-2}body::before{/* TODO overlay */}.page__title{position:relative;z-index:1;margin:0;padding:10vh 8vw;font-size:clamp(52px,8vw,120px);line-height:.9;text-transform:uppercase}.page__mark{color:#d8ff55}.page__title:hover::after{/* TODO tooltip */}
+html,
+body {
+  height: 100%;
+}
+
+body {
+  position: relative;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #171717;
+  color: #fff;
+}
+
+.page__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 23, 23, 0.55);
+  z-index: -1;
+}
+
+.page__title {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 0;
+  padding: 10vh 8vw 4vh;
+  font-size: clamp(44px, 8vw, 120px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.page__mark {
+  color: #d8ff55;
+}
+
+.page__mark::after {
+  content: " ✦";
+  font-size: 0.45em;
+  vertical-align: super;
+  color: #fff;
+}
+
+.page__title:hover::after,
+.page__title:focus-visible::after {
+  content: "На самом деле нет.\AНо &lt;video&gt;, ::before и z-index\Aдолжны работать идеально.";
+  white-space: pre;
+  position: absolute;
+  top: 6vh;
+  right: 4vw;
+  z-index: 10;
+  padding: 16px 20px;
+  background: #fff;
+  color: #171717;
+  border: 2px solid #171717;
+  box-shadow: 6px 6px 0 #d8ff55;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.page__subtitle {
+  position: relative;
+  z-index: 1;
+  display: table;
+  margin: 0 8vw;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+  cursor: help;
+}
+
+.page__subtitle:hover::after,
+.page__subtitle:focus-visible::after {
+  content: "Короткий совет: проверь ширину окна!";
+  white-space: nowrap;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  z-index: 10;
+  padding: 10px 14px;
+  background: #d8ff55;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 700;
+}
