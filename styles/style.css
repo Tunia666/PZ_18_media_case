@@ -1,1 +1,74 @@
-*,*::before,*::after{box-sizing:border-box}html,body{height:100%}body{position:relative;min-width:800px;height:inherit;margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#171717;color:#fff}.page__video{position:absolute;inset:0;width:100%;height:100%;/* TODO object-fit/object-position */z-index:-2}body::before{/* TODO overlay */}.page__title{position:relative;z-index:1;margin:0;padding:10vh 8vw;font-size:clamp(52px,8vw,120px);line-height:.9;text-transform:uppercase}.page__mark{color:#d8ff55}.page__title:hover::after{/* TODO tooltip */}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  position: relative;
+  min-width: 800px;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #ffffff;
+}
+
+/* 1. Полноэкранное фоновое видео (нижний слой) */
+.page__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+
+/* 2. Затемняющий слой поверх видео через псевдоэлемент */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.45);
+  z-index: -1;
+}
+
+/* 3. Заголовок поверх всех слоёв */
+.page__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 64px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* 4. Всплывающая подсказка (tooltip) только средствами CSS */
+.page__title:hover::after,
+.page__title:focus-visible::after {
+  content: "Подсказка\AПоявляется при наведении";
+  white-space: pre;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: none;
+  color: #171717;
+  background-color: #d8ff55;
+  z-index: 2;
+}
